@@ -1,576 +1,603 @@
-  1 | <!DOCTYPE html>
-  2 | <html lang="tr">
-  3 | <head>
-  4 |   <meta charset="UTF-8" />
-  5 |   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  6 |   <title>Site Market — Hızlı WhatsApp Sipariş</title>
-  7 |   <style>
-  8 |     :root {
-  9 |       --bg: #f4f6f8;
- 10 |       --card: #ffffff;
- 11 |       --text: #14212b;
- 12 |       --muted: #5c6b77;
- 13 |       --accent: #0f766e;
- 14 |       --accent-dark: #115e59;
- 15 |       --wa: #16a34a;
- 16 |       --warn: #b45309;
- 17 |       --warn-bg: #fef3c7;
- 18 |       --border: #e2e8f0;
- 19 |     }
- 20 |     * { box-sizing: border-box; }
- 21 |     body {
- 22 |       margin: 0;
- 23 |       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
- 24 |       background: var(--bg);
- 25 |       color: var(--text);
- 26 |       padding-bottom: 112px;
- 27 |     }
- 28 |     header {
- 29 |       position: sticky;
- 30 |       top: 0;
- 31 |       z-index: 20;
- 32 |       background: var(--card);
- 33 |       border-bottom: 1px solid var(--border);
- 34 |       padding: 12px 16px;
- 35 |       display: flex;
- 36 |       justify-content: space-between;
- 37 |       align-items: center;
- 38 |       gap: 10px;
- 39 |     }
- 40 |     header h1 { margin: 0; font-size: 17px; }
- 41 |     header p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
- 42 |     .container { max-width: 820px; margin: 0 auto; padding: 14px; }
- 43 |     .card {
- 44 |       background: var(--card);
- 45 |       border: 1px solid var(--border);
- 46 |       border-radius: 14px;
- 47 |       padding: 14px;
- 48 |       margin-bottom: 12px;
- 49 |     }
- 50 |     .card h2 { margin: 0 0 10px; font-size: 15px; }
- 51 |     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
- 52 |     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
- 53 |     @media (max-width: 560px) {
- 54 |       .grid-2, .grid-3 { grid-template-columns: 1fr; }
- 55 |     }
- 56 |     label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
- 57 |     input, select, textarea {
- 58 |       width: 100%;
- 59 |       padding: 10px 11px;
- 60 |       border: 1px solid var(--border);
- 61 |       border-radius: 10px;
- 62 |       font-size: 14px;
- 63 |       font-family: inherit;
- 64 |       background: #fff;
- 65 |       color: var(--text);
- 66 |     }
- 67 |     textarea { resize: vertical; min-height: 64px; }
- 68 |     .search-box { margin-bottom: 10px; }
- 69 |     .tabs {
- 70 |       display: flex;
- 71 |       gap: 8px;
- 72 |       overflow-x: auto;
- 73 |       padding-bottom: 6px;
- 74 |       margin-bottom: 12px;
- 75 |       -webkit-overflow-scrolling: touch;
- 76 |     }
- 77 |     .tab {
- 78 |       border: 1px solid var(--border);
- 79 |       background: var(--card);
- 80 |       color: var(--text);
- 81 |       padding: 8px 14px;
- 82 |       border-radius: 999px;
- 83 |       font-size: 13px;
- 84 |       font-weight: 600;
- 85 |       cursor: pointer;
- 86 |       white-space: nowrap;
- 87 |     }
- 88 |     .tab.active {
- 89 |       background: var(--accent);
- 90 |       color: #fff;
- 91 |       border-color: var(--accent);
- 92 |     }
- 93 |     .products { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
- 94 |     @media (max-width: 560px) { .products { grid-template-columns: 1fr; } }
- 95 |     .prod {
- 96 |       background: var(--card);
- 97 |       border: 1px solid var(--border);
- 98 |       border-radius: 14px;
- 99 |       padding: 12px;
-100 |       display: flex;
-101 |       flex-direction: column;
-102 |       justify-content: space-between;
-103 |       gap: 10px;
-104 |     }
-105 |     .prod-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-106 |     .prod-title { font-weight: 700; font-size: 14px; }
-107 |     .prod-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
-108 |     .prod-price { font-weight: 800; font-size: 14px; color: var(--accent-dark); white-space: nowrap; }
-109 |     .qty-box { display: flex; align-items: center; gap: 8px; }
-110 |     .qty-btn {
-111 |       width: 34px; height: 34px; border-radius: 9px;
-112 |       border: 1px solid var(--border); background: #f8fafc;
-113 |       font-size: 18px; font-weight: 700; cursor: pointer;
-114 |     }
-115 |     .qty-btn.add { background: var(--accent); color: #fff; border-color: var(--accent); }
-116 |     .qty-val { min-width: 24px; text-align: center; font-weight: 700; }
-117 |     .notice {
-118 |       background: var(--warn-bg);
-119 |       color: var(--warn);
-120 |       border-radius: 10px;
-121 |       padding: 9px 12px;
-122 |       font-size: 12px;
-123 |       margin-bottom: 10px;
-124 |     }
-125 |     .empty {
-126 |       grid-column: 1 / -1;
-127 |       text-align: center;
-128 |       color: var(--muted);
-129 |       padding: 20px;
-130 |       background: var(--card);
-131 |       border-radius: 12px;
-132 |       border: 1px solid var(--border);
-133 |       font-size: 13px;
-134 |     }
-135 |     .cart-bar {
-136 |       position: fixed;
-137 |       left: 0; right: 0; bottom: 0;
-138 |       z-index: 30;
-139 |       background: var(--card);
-140 |       border-top: 1px solid var(--border);
-141 |       padding: 10px 14px;
-142 |       box-shadow: 0 -6px 20px rgba(0,0,0,0.08);
-143 |     }
-144 |     .cart-inner {
-145 |       max-width: 820px; margin: 0 auto;
-146 |       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-147 |     }
-148 |     .wa-btn {
-149 |       background: var(--wa); color: #fff; border: 0;
-150 |       padding: 12px 18px; border-radius: 12px;
-151 |       font-size: 14px; font-weight: 700; cursor: pointer;
-152 |       white-space: nowrap;
-153 |     }
-154 |     .wa-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-155 |     .btn-ghost {
-156 |       border: 1px solid var(--border); background: #fff;
-157 |       padding: 8px 11px; border-radius: 10px; font-size: 12px; cursor: pointer;
-158 |     }
-159 |     dialog {
-160 |       border: 1px solid var(--border); border-radius: 16px;
-161 |       padding: 16px; max-width: 540px; width: calc(100% - 24px);
-162 |     }
-163 |     .preview-box {
-164 |       background: #f1f5f9; border-radius: 10px; padding: 12px;
-165 |       font-size: 13px; white-space: pre-wrap; margin: 10px 0;
-166 |       border: 1px solid var(--border);
-167 |     }
-168 |   </style>
-169 | </head>
-170 | <body>
-171 |   <header>
-172 |     <div>
-173 |       <h1 id="store-name">Siteler Market</h1>
-174 |       <p id="store-sub">7-8 siteye hızlı kapı teslim • Telefonsuz sipariş</p>
-175 |     </div>
-176 |     <button class="btn-ghost" id="open-settings">Market Ayarı</button>
-177 |   </header>
-178 | 
-179 |   <main class="container">
-180 |     <section class="card">
-181 |       <h2>1. Adres ve Teslimat Bilgisi</h2>
-182 |       <div class="grid-3">
-183 |         <div>
-184 |           <label for="site-select">Site</label>
-185 |           <select id="site-select">
-186 |             <option value="">Site seçin</option>
-187 |             <option>Vadi Sitesi</option>
-188 |             <option>Kardelen Sitesi</option>
-189 |             <option>Bahçeşehir Sitesi</option>
-190 |             <option>Güneş Sitesi</option>
-191 |             <option>Zümrüt Sitesi</option>
-192 |             <option>Park Sitesi</option>
-193 |             <option>Mesa Sitesi</option>
-194 |             <option>Elit Sitesi</option>
-195 |           </select>
-196 |         </div>
-197 |         <div>
-198 |           <label for="block-input">Blok</label>
-199 |           <input id="block-input" placeholder="Örn: B Blok" />
-200 |         </div>
-201 |         <div>
-102 |           <label for="flat-input">Daire</label>
-203 |           <input id="flat-input" placeholder="Örn: D:14" />
-204 |         </div>
-205 |       </div>
-206 |       <div class="grid-2" style="margin-top:8px;">
-207 |         <div>
-208 |           <label for="phone-input">Telefon (isteğe bağlı)</label>
-209 |           <input id="phone-input" type="tel" placeholder="05xx xxx xx xx" />
-210 |         </div>
-211 |         <div>
-212 |           <label for="payment-select">Ödeme</label>
-213 |           <select id="payment-select">
-214 |             <option>Kapıda Nakit</option>
-215 |             <option>Kapıda Kredi Kartı</option>
-216 |           </select>
-217 |         </div>
-218 |       </div>
-219 |     </section>
-220 | 
-221 |     <div class="search-box">
-222 |       <input id="search-input" type="search" placeholder="Ürün ara... (ör: makarna, deterjan, kola, muz)" />
-223 |     </div>
-224 | 
-225 |     <div class="tabs" id="category-tabs"></div>
-226 | 
-227 |     <div class="notice" id="smoke-notice" style="display:none;">
-228 |       Sigara reyonu: Mevzuata uygun olarak yalnızca 18 yaş üstü müşteriler için listelenir. Fiyatlar kasada teyit edilir.
-229 |     </div>
-230 | 
-231 |     <section class="products" id="product-list"></section>
-232 | 
-233 |     <section class="card" style="margin-top:12px;">
-234 |       <h2>2. Ek Not / Reyon İsteği</h2>
-235 |       <textarea id="note-input" placeholder="Örn: Ekmek sıcak olsun, listede olmayan bir ürün varsa buraya yazabilirsiniz..."></textarea>
-236 |     </section>
-237 |   </main>
-238 | 
-239 |   <div class="cart-bar">
-240 |     <div class="cart-inner">
-241 |       <div>
-242 |         <div style="font-size:12px;color:var(--muted);" id="cart-count">0 ürün seçildi</div>
-243 |         <div style="font-size:16px;font-weight:800;" id="cart-total">0 TL</div>
-244 |       </div>
-245 |       <button class="wa-btn" id="send-wa" disabled>WhatsApp'a Gönder</button>
-246 |     </div>
-247 |   </div>
-248 | 
-249 |   <dialog id="settings-dialog">
-250 |     <h3 style="margin:0 0 10px;">Market Ayarları (Esnaf / Test İçin)</h3>
-251 |     <div class="grid-2">
-252 |       <div>
-253 |         <label for="cfg-name">Market Adı</label>
-254 |         <input id="cfg-name" />
-255 |       </div>
-256 |       <div>
-257 |         <label for="cfg-wa">WhatsApp No (905xxxxxxxxx)</label>
-258 |         <input id="cfg-wa" placeholder="905321234567" />
-259 |       </div>
-260 |     </div>
-261 |     <div class="grid-2" style="margin-top:8px;">
-262 |       <div>
-263 |         <label for="cfg-min">Minimum Sipariş Tutarı (TL)</label>
-264 |         <input id="cfg-min" type="number" min="0" />
-265 |       </div>
-266 |       <div>
-267 |         <label for="cfg-csv">Google Sheets CSV Linki (İsteğe bağlı)</label>
-268 |         <input id="cfg-csv" placeholder="https://docs.google.com/...output=csv" />
-269 |       </div>
-270 |     </div>
-271 |     <div style="margin-top:10px;">
-272 |       <label for="cfg-prices">Fiyat / Stok Güncelleme (JSON)</label>
-273 |       <textarea id="cfg-prices" style="min-height:130px;font-family:monospace;font-size:12px;"></textarea>
-274 |     </div>
-275 |     <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
-276 |       <button class="btn-ghost" id="close-settings">Kapat</button>
-277 |       <button class="wa-btn" id="save-settings">Kaydet</button>
-278 |     </div>
-279 |   </dialog>
-280 | 
-281 |   <dialog id="preview-dialog">
-282 |     <h3 style="margin:0 0 6px;">Sipariş Özeti</h3>
-283 |     <div class="preview-box" id="preview-text"></div>
-284 |     <div style="display:flex;justify-content:flex-end;gap:8px;">
-285 |       <button class="btn-ghost" id="copy-order">Metni Kopyala</button>
-286 |       <button class="btn-ghost" id="close-preview">Düzenle</button>
-287 |       <a id="wa-link" target="_blank" rel="noopener" class="wa-btn" style="text-decoration:none;">WhatsApp Aç</a>
-288 |     </div>
-289 |   </dialog>
-290 | 
-291 |   <script>
-292 |     const DEFAULT_CONFIG = {
-293 |       storeName: "Siteler Market",
-294 |       whatsapp: "905075800680",
-295 |       minOrder: 100,
-296 |       csvUrl: ""
-297 |     };
-298 | 
-299 |     const DEFAULT_PRODUCTS = [
-300 |       // Meyve & Sebze
-301 |       { id: "m1", cat: "Meyve & Sebze", name: "Yerli Muz", unit: "kg", price: 95, stock: true },
-302 |       { id: "m2", cat: "Meyve & Sebze", name: "Starking Elma", unit: "kg", price: 55, stock: true },
-303 |       { id: "m3", cat: "Meyve & Sebze", name: "Portakal", unit: "kg", price: 45, stock: true },
-304 |       { id: "m4", cat: "Meyve & Sebze", name: "Mandalina", unit: "kg", price: 50, stock: true },
-305 |       { id: "m5", cat: "Meyve & Sebze", name: "Domates", unit: "kg", price: 65, stock: true },
-306 |       { id: "m6", cat: "Meyve & Sebze", name: "Salatalık", unit: "kg", price: 55, stock: true },
-307 |       { id: "m7", cat: "Meyve & Sebze", name: "Patates", unit: "kg", price: 28, stock: true },
-308 |       { id: "m8", cat: "Meyve & Sebze", name: "Kuru Soğan", unit: "kg", price: 24, stock: true },
-309 | 
-310 |       // Kuru Gıda
-311 |       { id: "k1", cat: "Kuru Gıda", name: "Baldo Pirinç", unit: "1 kg", price: 95, stock: true },
-312 |       { id: "k2", cat: "Kuru Gıda", name: "Kırmızı Mercimek", unit: "1 kg", price: 58, stock: true },
-313 |       { id: "k3", cat: "Kuru Gıda", name: "Pilavlık Bulgur", unit: "1 kg", price: 38, stock: true },
-314 |       { id: "k4", cat: "Kuru Gıda", name: "Nohut", unit: "1 kg", price: 85, stock: true },
-315 |       { id: "k5", cat: "Kuru Gıda", name: "Spagetti Makarna", unit: "500 g", price: 28, stock: true },
-316 |       { id: "k6", cat: "Kuru Gıda", name: "Burgu Makarna", unit: "500 g", price: 28, stock: true },
-317 |       { id: "k7", cat: "Kuru Gıda", name: "Buğday Unu", unit: "2 kg", price: 55, stock: true },
-318 |       { id: "k8", cat: "Kuru Gıda", name: "Ayçiçek Yağı", unit: "1 L", price: 88, stock: true },
-319 |       { id: "k9", cat: "Kuru Gıda", name: "Toz Şeker", unit: "1 kg", price: 48, stock: true },
-320 |       { id: "k10", cat: "Kuru Gıda", name: "Domates Salçası", unit: "830 g", price: 65, stock: true },
-321 | 
-322 |       // Kahvaltılık & Süt
-323 |       { id: "h1", cat: "Kahvaltılık & Süt", name: "Günlük Süt", unit: "1 L", price: 48, stock: true },
-324 |       { id: "h2", cat: "Kahvaltılık & Süt", name: "Yoğurt", unit: "1 kg", price: 65, stock: true },
-325 |       { id: "h3", cat: "Kahvaltılık & Süt", name: "Tam Yağlı Beyaz Peynir", unit: "500 g", price: 145, stock: true },
-326 |       { id: "h4", cat: "Kahvaltılık & Süt", name: "Kaşar Peyniri", unit: "400 g", price: 155, stock: true },
-327 |       { id: "h5", cat: "Kahvaltılık & Süt", name: "Yumurta (15'li)", unit: "koli", price: 110, stock: true },
-328 |       { id: "h6", cat: "Kahvaltılık & Süt", name: "Siyah Zeytin", unit: "500 g", price: 130, stock: true },
-329 | 
-330 |       // İçecek
-331 |       { id: "i1", cat: "İçecek", name: "Su (1.5 L)", unit: "adet", price: 18, stock: true },
-332 |       { id: "i2", cat: "İçecek", name: "Su (5 L)", unit: "adet", price: 45, stock: true },
-333 |       { id: "i3", cat: "İçecek", name: "Kola (2.5 L)", unit: "adet", price: 75, stock: true },
-334 |       { id: "i4", cat: "İçecek", name: "Gazoz (1 L)", unit: "adet", price: 42, stock: true },
-335 |       { id: "i5", cat: "İçecek", name: "Ayran (1 L)", unit: "adet", price: 45, stock: true },
-336 |       { id: "i6", cat: "İçecek", name: "Maden Suyu (6'lı)", unit: "paket", price: 60, stock: true },
-337 |       { id: "i7", cat: "İçecek", name: "Siyah Çay", unit: "500 g", price: 125, stock: true },
-338 | 
-339 |       // Atıştırmalık
-340 |       { id: "a1", cat: "Atıştırmalık", name: "Patates Cipsi (Büyük)", unit: "paket", price: 52, stock: true },
-341 |       { id: "a2", cat: "Atıştırmalık", name: "Sütlü Çikolata", unit: "80 g", price: 38, stock: true },
-342 |       { id: "a3", cat: "Atıştırmalık", name: "Petibör Bisküvi", unit: "paket", price: 32, stock: true },
-343 |       { id: "a4", cat: "Atıştırmalık", name: "Gofret", unit: "adet", price: 18, stock: true },
-344 |       { id: "a5", cat: "Atıştırmalık", name: "Tuzlu Çekirdek", unit: "250 g", price: 48, stock: true },
-345 |       { id: "a6", cat: "Atıştırmalık", name: "Karışık Kuruyemiş", unit: "200 g", price: 115, stock: true },
-346 | 
-347 |       // Temizlik
-348 |       { id: "c1", cat: "Temizlik", name: "Bulaşık Deterjanı", unit: "650 ml", price: 78, stock: true },
-349 |       { id: "c2", cat: "Temizlik", name: "Çamaşır Deterjanı (Toz)", unit: "1.5 kg", price: 165, stock: true },
-350 |       { id: "c3", cat: "Temizlik", name: "Çamaşır Suyu", unit: "1 L", price: 48, stock: true },
-351 |       { id: "c4", cat: "Temizlik", name: "Yüzey Temizleyici", unit: "1 L", price: 68, stock: true },
-352 |       { id: "c5", cat: "Temizlik", name: "Tuvalet Kağıdı (12'li)", unit: "paket", price: 145, stock: true },
-353 |       { id: "c6", cat: "Temizlik", name: "Kağıt Havlu (6'lı)", unit: "paket", price: 115, stock: true },
-354 |       { id: "c7", cat: "Temizlik", name: "Bulaşık Süngeri (3'lü)", unit: "paket", price: 35, stock: true },
-355 | 
-356 |       // Temel
-357 |       { id: "t1", cat: "Temel", name: "Ekmek", unit: "adet", price: 15, stock: true },
-358 |       { id: "t2", cat: "Temel", name: "Çöp Poşeti (Orta Boy)", unit: "rulo", price: 32, stock: true },
-359 |       { id: "t3", cat: "Temel", name: "Tuz (Rafine)", unit: "750 g", price: 22, stock: true },
-360 | 
-361 |       // Sigara
-362 |       { id: "s1", cat: "Sigara", name: "Kısa Paket A (18+)", unit: "paket", price: 95, stock: true },
-363 |       { id: "s2", cat: "Sigara", name: "Uzun Paket A (18+)", unit: "paket", price: 98, stock: true },
-364 |       { id: "s3", cat: "Sigara", name: "Kısa Paket B (18+)", unit: "paket", price: 92, stock: true },
-365 |       { id: "s4", cat: "Sigara", name: "Slim Paket C (18+)", unit: "paket", price: 96, stock: true }
-366 |     ];
-367 | 
-368 |     const CATEGORIES = [
-369 |       "Tümü", "Meyve & Sebze", "Kuru Gıda", "Kahvaltılık & Süt",
-370 |       "İçecek", "Atıştırmalık", "Temizlik", "Temel", "Sigara"
-371 |     ];
-372 | 
-373 |     let activeCat = "Tümü";
-374 |     let searchQuery = "";
-375 |     let config = JSON.parse(localStorage.getItem("market_cfg") || "null") || { ...DEFAULT_CONFIG };
-376 |     let products = JSON.parse(localStorage.getItem("market_prods") || "null") || structuredClone(DEFAULT_PRODUCTS);
-377 |     let cart = {};
-378 | 
-379 |     const $ = id => document.getElementById(id);
-380 | 
-381 |     function renderHeader() {
-382 |       $("store-name").textContent = config.storeName;
-383 |     }
-384 | 
-385 |     function renderTabs() {
-386 |       const wrap = $("category-tabs");
-387 |       wrap.innerHTML = "";
-388 |       CATEGORIES.forEach(cat => {
-389 |         const b = document.createElement("button");
-390 |         b.className = "tab" + (cat === activeCat ? " active" : "");
-391 |         b.textContent = cat;
-392 |         b.onclick = () => { activeCat = cat; renderTabs(); renderProducts(); };
-393 |         wrap.appendChild(b);
-394 |       });
-395 |       $("smoke-notice").style.display = (activeCat === "Sigara" || activeCat === "Tümü") ? "block" : "none";
-396 |     }
-397 | 
-398 |     function renderProducts() {
-399 |       const list = $("product-list");
-400 |       list.innerHTML = "";
-401 |       const q = searchQuery.trim().toLocaleLowerCase("tr");
-402 |       const items = products.filter(p => {
-403 |         const catOk = activeCat === "Tümü" || p.cat === activeCat;
-404 |         const searchOk = !q || p.name.toLocaleLowerCase("tr").includes(q) || p.cat.toLocaleLowerCase("tr").includes(q);
-405 |         return catOk && searchOk;
-406 |       });
-407 | 
-408 |       if (!items.length) {
-409 |         list.innerHTML = `<div class="empty">Aradığınız ürün bulunamadı.</div>`;
-410 |         return;
-411 |       }
-412 | 
-413 |       items.forEach(p => {
-414 |         const qty = cart[p.id] || 0;
-415 |         const card = document.createElement("div");
-416 |         card.className = "prod";
-417 |         card.innerHTML = `
-418 |           <div class="prod-top">
-419 |             <div>
-420 |               <div class="prod-title">${p.name}</div>
-421 |               <div class="prod-meta">${p.cat} • ${p.unit}${p.stock ? "" : " • Stokta yok"}</div>
-422 |             </div>
-423 |             <div class="prod-price">${p.price} TL</div>
-424 |           </div>
-425 |           <div class="qty-box">
-426 |             <button class="qty-btn" data-id="${p.id}" data-d="-1" ${qty === 0 ? "disabled" : ""}>−</button>
-427 |             <span class="qty-val">${qty}</span>
-428 |             <button class="qty-btn add" data-id="${p.id}" data-d="1" ${!p.stock ? "disabled" : ""}>+</button>
-429 |           </div>
-430 |         `;
-431 |         list.appendChild(card);
-432 |       });
-433 | 
-434 |       list.querySelectorAll(".qty-btn").forEach(btn => {
-435 |         btn.onclick = () => {
-436 |           const id = btn.dataset.id;
-437 |           const d = Number(btn.dataset.d);
-438 |           const next = Math.max(0, (cart[id] || 0) + d);
-439 |           if (next === 0) delete cart[id]; else cart[id] = next;
-440 |           renderProducts();
-441 |           renderCart();
-442 |         };
-443 |       });
-444 |     }
-445 | 
-446 |     function calcCart() {
-447 |       let count = 0, total = 0, lines = [];
-448 |       products.forEach(p => {
-449 |         const q = cart[p.id] || 0;
-450 |         if (q > 0) {
-451 |           count += q;
-452 |           total += q * p.price;
-453 |           lines.push(`• ${q}x ${p.name} (${p.unit}) — ${q * p.price} TL`);
-454 |         }
-455 |       });
-456 |       return { count, total, lines };
-457 |     }
-458 | 
-459 |     function renderCart() {
-460 |       const { count, total } = calcCart();
-461 |       $("cart-count").textContent = `${count} ürün seçildi (Min. ${config.minOrder} TL)`;
-462 |       $("cart-total").textContent = `${total} TL`;
-463 |       $("send-wa").disabled = count === 0;
-464 |     }
-465 | 
-466 |     function buildOrderText() {
-467 |       const { total, lines } = calcCart();
-468 |       const site = $("site-select").value || "Site belirtilmedi";
-469 |       const block = $("block-input").value.trim() || "-";
-470 |       const flat = $("flat-input").value.trim() || "-";
-471 |       const phone = $("phone-input").value.trim() || "-";
-472 |       const payment = $("payment-select").value;
-473 |       const note = $("note-input").value.trim();
-474 | 
-475 |       return [
-476 |         `*${config.storeName} — Yeni Sipariş*`,
-477 |         `Adres: ${site} / ${block} / ${flat}`,
-478 |         `Tel: ${phone}`,
-479 |         `Ödeme: ${payment}`,
-480 |         ``,
-481 |         ...lines,
-482 |         ``,
-483 |         `Tahmini Toplam: *${total} TL*`,
-484 |         note ? `Not: ${note}` : null
-485 |       ].filter(Boolean).join("\n");
-486 |     }
-487 | 
-488 |     async function loadFromCsv(url) {
-489 |       if (!url) return;
-490 |       try {
-491 |         const res = await fetch(url);
-492 |         const text = await res.text();
-493 |         const rows = text.trim().split(/\r?\n/).slice(1);
-494 |         const parsed = rows.map(r => {
-495 |           const [id, cat, name, unit, price, stock] = r.split(",").map(x => (x || "").trim());
-496 |           return {
-497 |             id, cat, name, unit,
-498 |             price: Number(price) || 0,
-499 |             stock: String(stock).toUpperCase() !== "FALSE" && String(stock).toUpperCase() !== "YOK"
-500 |           };
-501 |         }).filter(p => p.id && p.name);
-502 |         if (parsed.length) {
-503 |           products = parsed;
-504 |           renderProducts();
-505 |         }
-506 |       } catch (e) {
-507 |         console.warn("CSV fiyat listesi okunamadı:", e);
-508 |       }
-509 |     }
-510 | 
-511 |     $("search-input").oninput = e => {
-512 |       searchQuery = e.target.value;
-513 |       renderProducts();
-514 |     };
-515 | 
-516 |     $("send-wa").onclick = () => {
-517 |       if (!$("site-select").value) {
-518 |         alert("Lütfen önce site seçin.");
-519 |         return;
-520 |       }
-521 |       const { total } = calcCart();
-522 |       if (total < config.minOrder) {
-523 |         alert(`Minimum sipariş tutarı ${config.minOrder} TL'dir.`);
-524 |         return;
-525 |       }
-526 |       const text = buildOrderText();
-527 |       $("preview-text").textContent = text;
-528 |       const cleanPhone = (config.whatsapp || "").replace(/\D/g, "");
-529 |       $("wa-link").href = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`;
-530 |       $("preview-dialog").showModal();
-531 |     };
-532 | 
-533 |     $("close-preview").onclick = () => $("preview-dialog").close();
-534 |     $("copy-order").onclick = async () => {
-535 |       await navigator.clipboard?.writeText($("preview-text").textContent);
-536 |       alert("Sipariş metni kopyalandı.");
-537 |     };
-538 | 
-539 |     $("open-settings").onclick = () => {
-540 |       $("cfg-name").value = config.storeName;
-541 |       $("cfg-wa").value = config.whatsapp;
-542 |       $("cfg-min").value = config.minOrder;
-543 |       $("cfg-csv").value = config.csvUrl || "";
-544 |       $("cfg-prices").value = JSON.stringify(products, null, 2);
-545 |       $("settings-dialog").showModal();
-546 |     };
-547 |     $("close-settings").onclick = () => $("settings-dialog").close();
-548 |     $("save-settings").onclick = () => {
-549 |       try {
-550 |         const parsed = JSON.parse($("cfg-prices").value);
-551 |         if (!Array.isArray(parsed)) throw new Error();
-552 |         config = {
-553 |           storeName: $("cfg-name").value.trim() || DEFAULT_CONFIG.storeName,
-554 |           whatsapp: $("cfg-wa").value.trim() || DEFAULT_CONFIG.whatsapp,
-555 |           minOrder: Number($("cfg-min").value) || 0,
-556 |           csvUrl: $("cfg-csv").value.trim()
-557 |         };
-558 |         products = parsed;
-559 |         localStorage.setItem("market_cfg", JSON.stringify(config));
-560 |         localStorage.setItem("market_prods", JSON.stringify(products));
-561 |         renderHeader(); renderTabs(); renderProducts(); renderCart();
-562 |         if (config.csvUrl) loadFromCsv(config.csvUrl);
-563 |         $("settings-dialog").close();
-564 |       } catch {
-565 |         alert("JSON formatı hatalı. Ürün listesi kaydedilemedi.");
-566 |       }
-567 |     };
-568 | 
-569 |     renderHeader();
-570 |     renderTabs();
-571 |     renderProducts();
-572 |     renderCart();
-573 |     if (config.csvUrl) loadFromCsv(config.csvUrl);
-574 |   </script>
-575 | </body>
-576 | </html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site Market — Hızlı WhatsApp Sipariş</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #14212b;
+      --muted: #5c6b77;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --wa: #16a34a;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 112px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header h1 { margin: 0; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+    header p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .badge.live { background: #dcfce7; color: #166534; }
+    .header-actions { display: flex; gap: 6px; }
+    .container { max-width: 820px; margin: 0 auto; padding: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 15px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 560px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    textarea { resize: vertical; min-height: 64px; }
+    .search-box { margin-bottom: 10px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .products { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 560px) { .products { grid-template-columns: 1fr; } }
+    .prod {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .prod.out { opacity: 0.6; }
+    .prod-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .prod-title { font-weight: 700; font-size: 14px; }
+    .prod-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .prod-price { font-weight: 800; font-size: 14px; color: var(--accent-dark); white-space: nowrap; }
+    .qty-box { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 34px; height: 34px; border-radius: 9px;
+      border: 1px solid var(--border); background: #f8fafc;
+      font-size: 18px; font-weight: 700; cursor: pointer;
+    }
+    .qty-btn.add { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .qty-val { min-width: 24px; text-align: center; font-weight: 700; }
+    .notice {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      padding: 20px;
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .cart-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 30;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      box-shadow: 0 -6px 20px rgba(0,0,0,0.08);
+    }
+    .cart-inner {
+      max-width: 820px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .wa-btn {
+      background: var(--wa); color: #fff; border: 0;
+      padding: 12px 18px; border-radius: 12px;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      white-space: nowrap;
+    }
+    .wa-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-ghost {
+      border: 1px solid var(--border); background: #fff;
+      padding: 8px 11px; border-radius: 10px; font-size: 12px; cursor: pointer;
+    }
+    dialog {
+      border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; max-width: 540px; width: calc(100% - 24px);
+    }
+    .preview-box {
+      background: #f1f5f9; border-radius: 10px; padding: 12px;
+      font-size: 13px; white-space: pre-wrap; margin: 10px 0;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>
+        <span id="store-name">Siteler Market</span>
+        <span id="sync-badge" class="badge">Yükleniyor...</span>
+      </h1>
+      <p id="store-sub">7-8 siteye hızlı kapı teslim • Telefonsuz sipariş</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-ghost" id="refresh-btn" title="Drive'dan güncel fiyatları çek">🔄 Yenile</button>
+      <button class="btn-ghost" id="open-settings">Market Ayarı</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>1. Adres ve Teslimat Bilgisi</h2>
+      <div class="grid-3">
+        <div>
+          <label for="site-select">Site</label>
+          <select id="site-select">
+            <option value="">Site seçin</option>
+            <option>Vadi Sitesi</option>
+            <option>Kardelen Sitesi</option>
+            <option>Bahçeşehir Sitesi</option>
+            <option>Güneş Sitesi</option>
+            <option>Zümrüt Sitesi</option>
+            <option>Park Sitesi</option>
+            <option>Mesa Sitesi</option>
+            <option>Elit Sitesi</option>
+          </select>
+        </div>
+        <div>
+          <label for="block-input">Blok</label>
+          <input id="block-input" placeholder="Örn: B Blok" />
+        </div>
+        <div>
+          <label for="flat-input">Daire</label>
+          <input id="flat-input" placeholder="Örn: D:14" />
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:8px;">
+        <div>
+          <label for="phone-input">Telefon (isteğe bağlı)</label>
+          <input id="phone-input" type="tel" placeholder="05xx xxx xx xx" />
+        </div>
+        <div>
+          <label for="payment-select">Ödeme</label>
+          <select id="payment-select">
+            <option>Kapıda Nakit</option>
+            <option>Kapıda Kredi Kartı</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <div class="search-box">
+      <input id="search-input" type="search" placeholder="Ürün ara... (ör: makarna, deterjan, kola, muz)" />
+    </div>
+
+    <div class="tabs" id="category-tabs"></div>
+
+    <div class="notice" id="smoke-notice" style="display:none;">
+      Sigara reyonu: Mevzuata uygun olarak yalnızca 18 yaş üstü müşteriler için listelenir. Fiyatlar kasada teyit edilir.
+    </div>
+
+    <section class="products" id="product-list"></section>
+
+    <section class="card" style="margin-top:12px;">
+      <h2>2. Ek Not / Reyon İsteği</h2>
+      <textarea id="note-input" placeholder="Örn: Ekmek sıcak olsun, listede olmayan bir ürün varsa buraya yazabilirsiniz..."></textarea>
+    </section>
+  </main>
+
+  <div class="cart-bar">
+    <div class="cart-inner">
+      <div>
+        <div style="font-size:12px;color:var(--muted);" id="cart-count">0 ürün seçildi</div>
+        <div style="font-size:16px;font-weight:800;" id="cart-total">0 TL</div>
+      </div>
+      <button class="wa-btn" id="send-wa" disabled>WhatsApp'a Gönder</button>
+    </div>
+  </div>
+
+  <dialog id="settings-dialog">
+    <h3 style="margin:0 0 10px;">Market Ayarları (Esnaf / Test İçin)</h3>
+    <div class="grid-2">
+      <div>
+        <label for="cfg-name">Market Adı</label>
+        <input id="cfg-name" />
+      </div>
+      <div>
+        <label for="cfg-wa">WhatsApp No (905xxxxxxxxx)</label>
+        <input id="cfg-wa" placeholder="905075800680" />
+      </div>
+    </div>
+    <div style="margin-top:8px;">
+      <label for="cfg-min">Minimum Sipariş Tutarı (TL)</label>
+      <input id="cfg-min" type="number" min="0" />
+    </div>
+    <div style="margin-top:8px;">
+      <label for="cfg-csv">Google Drive (Fiyatlar) CSV Linki</label>
+      <input id="cfg-csv" placeholder="https://docs.google.com/spreadsheets/..." />
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+      <button class="btn-ghost" id="close-settings">Kapat</button>
+      <button class="wa-btn" id="save-settings">Kaydet ve Yenile</button>
+    </div>
+  </dialog>
+
+  <dialog id="preview-dialog">
+    <h3 style="margin:0 0 6px;">Sipariş Özeti</h3>
+    <div class="preview-box" id="preview-text"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="btn-ghost" id="copy-order">Metni Kopyala</button>
+      <button class="btn-ghost" id="close-preview">Düzenle</button>
+      <a id="wa-link" target="_blank" rel="noopener" class="wa-btn" style="text-decoration:none;">WhatsApp Aç</a>
+    </div>
+  </dialog>
+
+  <script>
+    const DRIVE_CSV_URL = "https://docs.google.com/spreadsheets/d/1GzSNHsu33ktc08zfD-kgVvD1IIPaTBN4VmYfyUWMnOc/gviz/tq?tqx=out:csv&sheet=Sayfa1";
+
+    const DEFAULT_CONFIG = {
+      storeName: "Siteler Market",
+      whatsapp: "905075800680",
+      minOrder: 100,
+      csvUrl: DRIVE_CSV_URL
+    };
+
+    const FALLBACK_PRODUCTS = [
+      { id: "m1", cat: "Meyve & Sebze", name: "Yerli Muz", unit: "kg", price: 95, stock: true },
+      { id: "m2", cat: "Meyve & Sebze", name: "Starking Elma", unit: "kg", price: 55, stock: true },
+      { id: "m3", cat: "Meyve & Sebze", name: "Portakal", unit: "kg", price: 45, stock: true },
+      { id: "m4", cat: "Meyve & Sebze", name: "Mandalina", unit: "kg", price: 50, stock: true },
+      { id: "m5", cat: "Meyve & Sebze", name: "Domates", unit: "kg", price: 65, stock: true },
+      { id: "m6", cat: "Meyve & Sebze", name: "Salatalık", unit: "kg", price: 55, stock: true },
+      { id: "m7", cat: "Meyve & Sebze", name: "Patates", unit: "kg", price: 28, stock: true },
+      { id: "m8", cat: "Meyve & Sebze", name: "Kuru Soğan", unit: "kg", price: 24, stock: true },
+      { id: "k1", cat: "Kuru Gıda", name: "Baldo Pirinç", unit: "1 kg", price: 95, stock: true },
+      { id: "k2", cat: "Kuru Gıda", name: "Kırmızı Mercimek", unit: "1 kg", price: 58, stock: true },
+      { id: "k3", cat: "Kuru Gıda", name: "Pilavlık Bulgur", unit: "1 kg", price: 38, stock: true },
+      { id: "k4", cat: "Kuru Gıda", name: "Nohut", unit: "1 kg", price: 85, stock: true },
+      { id: "k5", cat: "Kuru Gıda", name: "Spagetti Makarna", unit: "500 g", price: 28, stock: true },
+      { id: "k6", cat: "Kuru Gıda", name: "Burgu Makarna", unit: "500 g", price: 28, stock: true },
+      { id: "k7", cat: "Kuru Gıda", name: "Buğday Unu", unit: "2 kg", price: 55, stock: true },
+      { id: "k8", cat: "Kuru Gıda", name: "Ayçiçek Yağı", unit: "1 L", price: 88, stock: true },
+      { id: "k9", cat: "Kuru Gıda", name: "Toz Şeker", unit: "1 kg", price: 48, stock: true },
+      { id: "k10", cat: "Kuru Gıda", name: "Domates Salçası", unit: "830 g", price: 65, stock: true },
+      { id: "h1", cat: "Kahvaltılık & Süt", name: "Günlük Süt", unit: "1 L", price: 48, stock: true },
+      { id: "h2", cat: "Kahvaltılık & Süt", name: "Yoğurt", unit: "1 kg", price: 65, stock: true },
+      { id: "h3", cat: "Kahvaltılık & Süt", name: "Tam Yağlı Beyaz Peynir", unit: "500 g", price: 145, stock: true },
+      { id: "h4", cat: "Kahvaltılık & Süt", name: "Kaşar Peyniri", unit: "400 g", price: 155, stock: true },
+      { id: "h5", cat: "Kahvaltılık & Süt", name: "Yumurta (15'li)", unit: "koli", price: 110, stock: true },
+      { id: "h6", cat: "Kahvaltılık & Süt", name: "Siyah Zeytin", unit: "500 g", price: 130, stock: true },
+      { id: "i1", cat: "İçecek", name: "Su (1.5 L)", unit: "adet", price: 18, stock: true },
+      { id: "i2", cat: "İçecek", name: "Su (5 L)", unit: "adet", price: 45, stock: true },
+      { id: "i3", cat: "İçecek", name: "Kola (2.5 L)", unit: "adet", price: 75, stock: true },
+      { id: "i4", cat: "İçecek", name: "Gazoz (1 L)", unit: "adet", price: 42, stock: true },
+      { id: "i5", cat: "İçecek", name: "Ayran (1 L)", unit: "adet", price: 45, stock: true },
+      { id: "i6", cat: "İçecek", name: "Maden Suyu (6'lı)", unit: "paket", price: 60, stock: true },
+      { id: "i7", cat: "İçecek", name: "Siyah Çay", unit: "500 g", price: 125, stock: true },
+      { id: "a1", cat: "Atıştırmalık", name: "Patates Cipsi (Büyük)", unit: "paket", price: 52, stock: true },
+      { id: "a2", cat: "Atıştırmalık", name: "Sütlü Çikolata", unit: "80 g", price: 38, stock: true },
+      { id: "a3", cat: "Atıştırmalık", name: "Petibör Bisküvi", unit: "paket", price: 32, stock: true },
+      { id: "a4", cat: "Atıştırmalık", name: "Gofret", unit: "adet", price: 18, stock: true },
+      { id: "a5", cat: "Atıştırmalık", name: "Tuzlu Çekirdek", unit: "250 g", price: 48, stock: true },
+      { id: "a6", cat: "Atıştırmalık", name: "Karışık Kuruyemiş", unit: "200 g", price: 115, stock: true },
+      { id: "c1", cat: "Temizlik", name: "Bulaşık Deterjanı", unit: "650 ml", price: 78, stock: true },
+      { id: "c2", cat: "Temizlik", name: "Çamaşır Deterjanı (Toz)", unit: "1.5 kg", price: 165, stock: true },
+      { id: "c3", cat: "Temizlik", name: "Çamaşır Suyu", unit: "1 L", price: 48, stock: true },
+      { id: "c4", cat: "Temizlik", name: "Yüzey Temizleyici", unit: "1 L", price: 68, stock: true },
+      { id: "c5", cat: "Temizlik", name: "Tuvalet Kağıdı (12'li)", unit: "paket", price: 145, stock: true },
+      { id: "c6", cat: "Temizlik", name: "Kağıt Havlu (6'lı)", unit: "paket", price: 115, stock: true },
+      { id: "c7", cat: "Temizlik", name: "Bulaşık Süngeri (3'lü)", unit: "paket", price: 35, stock: true },
+      { id: "t1", cat: "Temel", name: "Ekmek", unit: "adet", price: 15, stock: true },
+      { id: "t2", cat: "Temel", name: "Çöp Poşeti (Orta Boy)", unit: "rulo", price: 32, stock: true },
+      { id: "t3", cat: "Temel", name: "Tuz (Rafine)", unit: "750 g", price: 22, stock: true },
+      { id: "s1", cat: "Sigara", name: "Kısa Paket A (18+)", unit: "paket", price: 95, stock: true },
+      { id: "s2", cat: "Sigara", name: "Uzun Paket A (18+)", unit: "paket", price: 98, stock: true },
+      { id: "s3", cat: "Sigara", name: "Kısa Paket B (18+)", unit: "paket", price: 92, stock: true },
+      { id: "s4", cat: "Sigara", name: "Slim Paket C (18+)", unit: "paket", price: 96, stock: true }
+    ];
+
+    let activeCat = "Tümü";
+    let searchQuery = "";
+    let savedCfg = JSON.parse(localStorage.getItem("market_cfg_v2") || "null");
+    let config = savedCfg ? { ...DEFAULT_CONFIG, ...savedCfg } : { ...DEFAULT_CONFIG };
+    let products = structuredClone(FALLBACK_PRODUCTS);
+    let cart = {};
+
+    const $ = id => document.getElementById(id);
+
+    function setBadge(text, isLive) {
+      const b = $("sync-badge");
+      b.textContent = text;
+      b.className = isLive ? "badge live" : "badge";
+    }
+
+    function parseCsvLine(line) {
+      const out = [];
+      let cur = "", inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+          else { inQuotes = !inQuotes; }
+        } else if (ch === ',' && !inQuotes) {
+          out.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    async function loadFromDrive() {
+      const url = (config.csvUrl || "").trim();
+      if (!url) { setBadge("Yerel Liste", false); return; }
+      setBadge("Güncelleniyor...", false);
+      try {
+        const res = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const text = await res.text();
+        const lines = text.trim().split(/\r?\n/);
+        if (lines.length < 2) throw new Error("Boş tablo");
+        const parsed = lines.slice(1).map(line => {
+          const [id, cat, name, unit, price, stock] = parseCsvLine(line);
+          const cleanPrice = Number(String(price || "0").replace(",", ".").replace(/[^\d.]/g, "")) || 0;
+          const s = String(stock || "TRUE").toUpperCase();
+          return {
+            id: id || name,
+            cat: cat || "Diğer",
+            name: name || "",
+            unit: unit || "adet",
+            price: cleanPrice,
+            stock: s !== "FALSE" && s !== "YOK" && s !== "0"
+          };
+        }).filter(p => p.name);
+
+        if (parsed.length > 0) {
+          products = parsed;
+          setBadge("Drive'dan Güncel (" + parsed.length + ")", true);
+          renderTabs();
+          renderProducts();
+          renderCart();
+        } else {
+          setBadge("Yedek Liste", false);
+        }
+      } catch (err) {
+        console.warn("Drive CSV okunamadı:", err);
+        setBadge("Yedek Liste (Paylaşım Gerekli)", false);
+      }
+    }
+
+    function getCategories() {
+      const cats = new Set(["Tümü"]);
+      products.forEach(p => cats.add(p.cat));
+      return Array.from(cats);
+    }
+
+    function renderHeader() {
+      $("store-name").textContent = config.storeName;
+    }
+
+    function renderTabs() {
+      const wrap = $("category-tabs");
+      const cats = getCategories();
+      if (!cats.includes(activeCat)) activeCat = "Tümü";
+      wrap.innerHTML = "";
+      cats.forEach(cat => {
+        const b = document.createElement("button");
+        b.className = "tab" + (cat === activeCat ? " active" : "");
+        b.textContent = cat;
+        b.onclick = () => { activeCat = cat; renderTabs(); renderProducts(); };
+        wrap.appendChild(b);
+      });
+      $("smoke-notice").style.display = (activeCat === "Sigara" || activeCat === "Tümü") ? "block" : "none";
+    }
+
+    function renderProducts() {
+      const list = $("product-list");
+      list.innerHTML = "";
+      const q = searchQuery.trim().toLocaleLowerCase("tr");
+      const items = products.filter(p => {
+        const catOk = activeCat === "Tümü" || p.cat === activeCat;
+        const searchOk = !q || p.name.toLocaleLowerCase("tr").includes(q) || p.cat.toLocaleLowerCase("tr").includes(q);
+        return catOk && searchOk;
+      });
+
+      if (!items.length) {
+        list.innerHTML = `<div class="empty">Aradığınız ürün bulunamadı.</div>`;
+        return;
+      }
+
+      items.forEach(p => {
+        const qty = cart[p.id] || 0;
+        const card = document.createElement("div");
+        card.className = "prod" + (p.stock ? "" : " out");
+        card.innerHTML = `
+          <div class="prod-top">
+            <div>
+              <div class="prod-title">${p.name}</div>
+              <div class="prod-meta">${p.cat} • ${p.unit}${p.stock ? "" : " • Stokta yok"}</div>
+            </div>
+            <div class="prod-price">${p.price} TL</div>
+          </div>
+          <div class="qty-box">
+            <button class="qty-btn" data-id="${p.id}" data-d="-1" ${qty === 0 ? "disabled" : ""}>−</button>
+            <span class="qty-val">${qty}</span>
+            <button class="qty-btn add" data-id="${p.id}" data-d="1" ${!p.stock ? "disabled" : ""}>+</button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      list.querySelectorAll(".qty-btn").forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.id;
+          const d = Number(btn.dataset.d);
+          const next = Math.max(0, (cart[id] || 0) + d);
+          if (next === 0) delete cart[id]; else cart[id] = next;
+          renderProducts();
+          renderCart();
+        };
+      });
+    }
+
+    function calcCart() {
+      let count = 0, total = 0, lines = [];
+      products.forEach(p => {
+        const q = cart[p.id] || 0;
+        if (q > 0) {
+          count += q;
+          total += q * p.price;
+          lines.push(`• ${q}x ${p.name} (${p.unit}) — ${q * p.price} TL`);
+        }
+      });
+      return { count, total, lines };
+    }
+
+    function renderCart() {
+      const { count, total } = calcCart();
+      $("cart-count").textContent = `${count} ürün seçildi (Min. ${config.minOrder} TL)`;
+      $("cart-total").textContent = `${total} TL`;
+      $("send-wa").disabled = count === 0;
+    }
+
+    function buildOrderText() {
+      const { total, lines } = calcCart();
+      const site = $("site-select").value || "Site belirtilmedi";
+      const block = $("block-input").value.trim() || "-";
+      const flat = $("flat-input").value.trim() || "-";
+      const phone = $("phone-input").value.trim() || "-";
+      const payment = $("payment-select").value;
+      const note = $("note-input").value.trim();
+
+      return [
+        `*${config.storeName} — Yeni Sipariş*`,
+        `Adres: ${site} / ${block} / ${flat}`,
+        `Tel: ${phone}`,
+        `Ödeme: ${payment}`,
+        ``,
+        ...lines,
+        ``,
+        `Tahmini Toplam: *${total} TL*`,
+        note ? `Not: ${note}` : null
+      ].filter(Boolean).join("\n");
+    }
+
+    $("search-input").oninput = e => { searchQuery = e.target.value; renderProducts(); };
+    $("refresh-btn").onclick = () => loadFromDrive();
+
+    $("send-wa").onclick = () => {
+      if (!$("site-select").value) { alert("Lütfen önce site seçin."); return; }
+      const { total } = calcCart();
+      if (total < config.minOrder) { alert(`Minimum sipariş tutarı ${config.minOrder} TL'dir.`); return; }
+      const text = buildOrderText();
+      $("preview-text").textContent = text;
+      const cleanPhone = (config.whatsapp || "").replace(/\D/g, "");
+      $("wa-link").href = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`;
+      $("preview-dialog").showModal();
+    };
+
+    $("close-preview").onclick = () => $("preview-dialog").close();
+    $("copy-order").onclick = async () => {
+      await navigator.clipboard?.writeText($("preview-text").textContent);
+      alert("Sipariş metni kopyalandı.");
+    };
+
+    $("open-settings").onclick = () => {
+      $("cfg-name").value = config.storeName;
+      $("cfg-wa").value = config.whatsapp;
+      $("cfg-min").value = config.minOrder;
+      $("cfg-csv").value = config.csvUrl || DRIVE_CSV_URL;
+      $("settings-dialog").showModal();
+    };
+    $("close-settings").onclick = () => $("settings-dialog").close();
+    $("save-settings").onclick = () => {
+      config = {
+        storeName: $("cfg-name").value.trim() || DEFAULT_CONFIG.storeName,
+        whatsapp: $("cfg-wa").value.trim() || DEFAULT_CONFIG.whatsapp,
+        minOrder: Number($("cfg-min").value) || 0,
+        csvUrl: $("cfg-csv").value.trim() || DRIVE_CSV_URL
+      };
+      localStorage.setItem("market_cfg_v2", JSON.stringify(config));
+      renderHeader();
+      loadFromDrive();
+      $("settings-dialog").close();
+    };
+
+    renderHeader();
+    renderTabs();
+    renderProducts();
+    renderCart();
+    loadFromDrive();
+  </script>
+</body>
+</html>
