@@ -6,11 +6,11 @@
   <title>Siteler Market — Hızlı WhatsApp Sipariş</title>
   <style>
     :root {
-      --bg: #e6f7f8;
-      --bg-grad: radial-gradient(circle at 12% 0%, #cff4f5 0%, #e9f8f8 45%, #fff3e6 100%);
+      --bg: #f0f9fa;
+      --bg-grad: radial-gradient(circle at 12% 0%, #e0f2f1 0%, #f0f9fa 50%, #fff7ed 100%);
       --card: #ffffff;
       --text: #0f2930;
-      --muted: #4b6b73;
+      --muted: #527882;
       --teal: #0891b2;
       --teal-dark: #0e7490;
       --teal-soft: #ecfeff;
@@ -20,18 +20,14 @@
       --wa: #16a34a;
       --warn: #9a3412;
       --warn-bg: #ffedd5;
-      --border: #bae6ed;
+      --border: #cbeef2;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
-      background-image:
-        var(--bg-grad),
-        linear-gradient(90deg, rgba(8,145,178,0.045) 1px, transparent 1px),
-        linear-gradient(rgba(8,145,178,0.045) 1px, transparent 1px);
-      background-size: 100% 100%, 28px 28px, 28px 28px;
+      background-image: var(--bg-grad);
       color: var(--text);
       padding-bottom: 118px;
     }
@@ -39,7 +35,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: linear-gradient(135deg, #0891b2 0%, #0e7490 62%, #f97316 145%);
+      background: linear-gradient(135deg, #0891b2 0%, #0e7490 65%, #ea580c 140%);
       color: #ffffff;
       border-bottom: 3px solid var(--orange);
       padding: 12px 16px;
@@ -48,7 +44,7 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      box-shadow: 0 6px 20px rgba(14, 116, 144, 0.22);
+      box-shadow: 0 4px 16px rgba(14, 116, 144, 0.18);
     }
     header h1 {
       margin: 0;
@@ -107,7 +103,7 @@
       border-radius: 16px;
       padding: 14px;
       margin-bottom: 12px;
-      box-shadow: 0 4px 14px rgba(14, 116, 144, 0.06);
+      box-shadow: 0 4px 14px rgba(14, 116, 144, 0.05);
     }
     .card h2 {
       margin: 0 0 10px;
@@ -117,8 +113,8 @@
       align-items: center;
       gap: 6px;
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     @media (max-width: 560px) {
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
@@ -136,7 +132,7 @@
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--teal);
-      box-shadow: 0 0 0 3px rgba(8,145,178,0.14);
+      box-shadow: 0 0 0 3px rgba(8,145,178,0.12);
     }
     textarea { resize: vertical; min-height: 64px; }
     .search-box { margin-bottom: 10px; }
@@ -164,7 +160,7 @@
       background: linear-gradient(135deg, var(--teal), var(--teal-dark));
       color: #fff;
       border-color: var(--teal-dark);
-      box-shadow: 0 4px 10px rgba(8,145,178,0.25);
+      box-shadow: 0 4px 10px rgba(8,145,178,0.2);
     }
     .products { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
     @media (max-width: 560px) { .products { grid-template-columns: 1fr; } }
@@ -177,24 +173,31 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 4px 12px rgba(8,145,178,0.06);
+      box-shadow: 0 4px 12px rgba(8,145,178,0.05);
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
     .prod:hover { transform: translateY(-2px); border-color: var(--teal); }
     .prod.out { opacity: 0.62; }
-    .prod-row { display: flex; gap: 11px; align-items: center; }
-    .prod-thumb {
-      width: 64px;
-      height: 64px;
-      min-width: 64px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(8,145,178,0.16);
+    .prod-row { display: flex; gap: 12px; align-items: center; }
+    .prod-thumb-container {
+      width: 68px;
+      height: 68px;
+      min-width: 68px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid rgba(8,145,178,0.12);
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .prod-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
     .prod-info { flex: 1; min-width: 0; }
-    .prod-title { font-weight: 800; font-size: 14px; color: var(--text); }
+    .prod-title { font-weight: 700; font-size: 14px; color: var(--text); }
     .prod-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .prod-price-row {
       display: flex;
@@ -254,7 +257,7 @@
       background: #ffffff;
       border-top: 3px solid var(--teal);
       padding: 10px 14px;
-      box-shadow: 0 -8px 24px rgba(14, 116, 144, 0.14);
+      box-shadow: 0 -8px 24px rgba(14, 116, 144, 0.12);
     }
     .cart-inner {
       max-width: 860px; margin: 0 auto;
@@ -266,7 +269,7 @@
       padding: 12px 18px; border-radius: 12px;
       font-size: 14px; font-weight: 800; cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
     }
     .wa-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
     .btn-ghost {
@@ -484,50 +487,76 @@
       { id: "s4", cat: "Sigara", name: "Slim Paket C (18+)", unit: "paket", price: 96, stock: true }
     ];
 
-    const CAT_ART = {
-      "Meyve & Sebze": { bg: "#ecfdf5", emoji: "🥬" },
-      "Kuru Gıda": { bg: "#fff7ed", emoji: "🌾" },
-      "Kahvaltılık & Süt": { bg: "#f0f9ff", emoji: "🥛" },
-      "İçecek": { bg: "#ecfeff", emoji: "🥤" },
-      "Atıştırmalık": { bg: "#fefce8", emoji: "🍪" },
-      "Temizlik": { bg: "#f0fdfa", emoji: "🧴" },
-      "Temel": { bg: "#fff1f2", emoji: "🥖" },
-      "Sigara": { bg: "#f1f5f9", emoji: "🚬" }
+    const PHOTO_MAP = {
+      // Meyve & Sebze
+      "m1": "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=120&auto=format&fit=crop&q=70", // Muz
+      "m2": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=120&auto=format&fit=crop&q=70", // Elma
+      "m3": "https://images.unsplash.com/photo-1547514701-42782101795e?w=120&auto=format&fit=crop&q=70", // Portakal
+      "m4": "https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?w=120&auto=format&fit=crop&q=70", // Mandalina
+      "m5": "https://images.unsplash.com/photo-1595855759920-86582396756a?w=120&auto=format&fit=crop&q=70", // Domates
+      "m6": "https://images.unsplash.com/photo-1604974411130-14e414c94e80?w=120&auto=format&fit=crop&q=70", // Salatalık
+      "m7": "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=120&auto=format&fit=crop&q=70", // Patates
+      "m8": "https://images.unsplash.com/photo-1618512450756-3b6794be19be?w=120&auto=format&fit=crop&q=70", // Kuru Soğan
+
+      // Kuru Gıda
+      "k1": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=120&auto=format&fit=crop&q=70", // Pirinç
+      "k2": "https://images.unsplash.com/photo-1515942400420-2b98fed1f51b?w=120&auto=format&fit=crop&q=70", // Mercimek
+      "k3": "https://images.unsplash.com/photo-1583258292688-d0213df4a3a8?w=120&auto=format&fit=crop&q=70", // Bulgur
+      "k4": "https://images.unsplash.com/photo-1533616688419-b7a585564566?w=120&auto=format&fit=crop&q=70", // Nohut
+      "k5": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=120&auto=format&fit=crop&q=70", // Spagetti
+      "k6": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=120&auto=format&fit=crop&q=70", // Burgu Makarna
+      "k7": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=120&auto=format&fit=crop&q=70", // Un
+      "k8": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=120&auto=format&fit=crop&q=70", // Sıvı Yağ
+      "k9": "https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=120&auto=format&fit=crop&q=70", // Şeker
+      "k10": "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=120&auto=format&fit=crop&q=70", // Salça
+
+      // Kahvaltılık
+      "h1": "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=120&auto=format&fit=crop&q=70", // Süt
+      "h2": "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=120&auto=format&fit=crop&q=70", // Yoğurt
+      "h3": "https://images.unsplash.com/photo-1608686207856-001b95cf60ca?w=120&auto=format&fit=crop&q=70", // Beyaz Peynir
+      "h4": "https://images.unsplash.com/photo-1552763407-3d1414690e87?w=120&auto=format&fit=crop&q=70", // Kaşar
+      "h5": "https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=120&auto=format&fit=crop&q=70", // Yumurta
+      "h6": "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?w=120&auto=format&fit=crop&q=70", // Zeytin
+
+      // İçecek
+      "i1": "https://images.unsplash.com/photo-1616118132261-e28a47141566?w=120&auto=format&fit=crop&q=70", // Su 1.5L
+      "i2": "https://images.unsplash.com/photo-1561043433-9265f73e685f?w=120&auto=format&fit=crop&q=70", // Su 5L
+      "i3": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=120&auto=format&fit=crop&q=70", // Kola
+      "i4": "https://images.unsplash.com/photo-1527960471264-93ad939988c0?w=120&auto=format&fit=crop&q=70", // Gazoz
+      "i5": "https://images.unsplash.com/photo-1553909489-cd47e0907980?w=120&auto=format&fit=crop&q=70", // Ayran
+      "i6": "https://images.unsplash.com/photo-1625772290748-160b2400000e?w=120&auto=format&fit=crop&q=70", // Maden Suyu
+      "i7": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=120&auto=format&fit=crop&q=70", // Çay
+
+      // Atıştırmalık
+      "a1": "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=120&auto=format&fit=crop&q=70", // Cips
+      "a2": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=120&auto=format&fit=crop&q=70", // Çikolata
+      "a3": "https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?w=120&auto=format&fit=crop&q=70", // Bisküvi
+      "a4": "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=120&auto=format&fit=crop&q=70", // Gofret
+      "a5": "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=120&auto=format&fit=crop&q=70", // Çekirdek
+      "a6": "https://images.unsplash.com/photo-1514733670139-4d87a1941d55?w=120&auto=format&fit=crop&q=70", // Kuruyemiş
+
+      // Temizlik
+      "c1": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=120&auto=format&fit=crop&q=70", // Bulaşık Det.
+      "c2": "https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=120&auto=format&fit=crop&q=70", // Çamaşır Toz
+      "c3": "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=120&auto=format&fit=crop&q=70", // Çamaşır Suyu
+      "c4": "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=120&auto=format&fit=crop&q=70", // Yüzey Temizleyici
+      "c5": "https://images.unsplash.com/photo-1603555727115-f114a6da6530?w=120&auto=format&fit=crop&q=70", // Tuvalet Kağıdı
+      "c6": "https://images.unsplash.com/photo-1584622781564-1d987f7333c1?w=120&auto=format&fit=crop&q=70", // Kağıt Havlu
+      "c7": "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=120&auto=format&fit=crop&q=70", // Sünger
+
+      // Temel
+      "t1": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=120&auto=format&fit=crop&q=70", // Ekmek
+      "t2": "https://images.unsplash.com/photo-1610141160723-d2d346e73766?w=120&auto=format&fit=crop&q=70", // Çöp Poşeti
+      "t3": "https://images.unsplash.com/photo-1604579659931-f42436a8368c?w=120&auto=format&fit=crop&q=70", // Tuz
+
+      // Sigara
+      "s1": "https://images.unsplash.com/photo-1556997685-309989c1aa82?w=120&auto=format&fit=crop&q=70", // Paket A
+      "s2": "https://images.unsplash.com/photo-1556997685-309989c1aa82?w=120&auto=format&fit=crop&q=70", // Uzun Paket
+      "s3": "https://images.unsplash.com/photo-1556997685-309989c1aa82?w=120&auto=format&fit=crop&q=70", // Paket B
+      "s4": "https://images.unsplash.com/photo-1556997685-309989c1aa82?w=120&auto=format&fit=crop&q=70"  // Slim Paket
     };
 
-    function getProductArtwork(product) {
-      const n = (product.name || "").toLocaleLowerCase("tr");
-      const art = CAT_ART[product.cat] || { bg: "#ecfeff", emoji: "🛒" };
-      let glyph = art.emoji;
-      if (n.includes("muz")) glyph = "🍌";
-      else if (n.includes("elma")) glyph = "🍎";
-      else if (n.includes("portakal") || n.includes("mandalina")) glyph = "🍊";
-      else if (n.includes("domates")) glyph = "🍅";
-      else if (n.includes("salatalık")) glyph = "🥒";
-      else if (n.includes("patates")) glyph = "🥔";
-      else if (n.includes("soğan")) glyph = "🧅";
-      else if (n.includes("yağ")) glyph = "🫙";
-      else if (n.includes("makarna")) glyph = "🍝";
-      else if (n.includes("süt")) glyph = "🥛";
-      else if (n.includes("yumurta")) glyph = "🥚";
-      else if (n.includes("peynir")) glyph = "🧀";
-      else if (n.includes("su")) glyph = "💧";
-      else if (n.includes("kola") || n.includes("gazoz")) glyph = "🥤";
-      else if (n.includes("çay")) glyph = "🍵";
-      else if (n.includes("çikolata")) glyph = "🍫";
-      else if (n.includes("cips")) glyph = "🥔";
-      else if (n.includes("ekmek")) glyph = "🥖";
-      else if (n.includes("deterjan") || n.includes("yüzey")) glyph = "🧴";
-      else if (n.includes("kağıt") || n.includes("tuvalet")) glyph = "🧻";
-
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-        <rect width="64" height="64" rx="14" fill="${art.bg}"/>
-        <circle cx="52" cy="12" r="10" fill="#0891b2" fill-opacity="0.12"/>
-        <circle cx="12" cy="54" r="12" fill="#f97316" fill-opacity="0.14"/>
-        <text x="32" y="40" text-anchor="middle" font-size="28">${glyph}</text>
-      </svg>`;
-      return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-    }
+    const FALLBACK_THUMB = "https://images.unsplash.com/photo-1542838132-92c53300491e?w=120&auto=format&fit=crop&q=70";
 
     let activeCat = "Tümü";
     let searchQuery = "";
@@ -644,11 +673,14 @@
 
       items.forEach(p => {
         const qty = cart[p.id] || 0;
+        const imgUrl = PHOTO_MAP[p.id] || FALLBACK_THUMB;
         const card = document.createElement("div");
         card.className = "prod" + (p.stock ? "" : " out");
         card.innerHTML = `
           <div class="prod-row">
-            <img class="prod-thumb" src="${getProductArtwork(p)}" alt="${p.name}" loading="lazy" />
+            <div class="prod-thumb-container">
+              <img class="prod-thumb" src="${imgUrl}" alt="${p.name}" loading="lazy" />
+            </div>
             <div class="prod-info">
               <div class="prod-title">${p.name}</div>
               <div class="prod-meta">${p.cat} • ${p.unit}${p.stock ? "" : " • Stokta yok"}</div>
